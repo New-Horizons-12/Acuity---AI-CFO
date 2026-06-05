@@ -21,7 +21,7 @@ export default function Dashboard() {
       setLoading(true);
       setError(null);
       setResult(null);
-      const response = await axios.post("http://127.0.0.1:8000/upload", formData);
+      const response = await axios.post("https://acuity-backend-vojw.onrender.com//upload", formData);
       const data = response.data;
       if (data.error) setError(data.error);
       else setResult(data);

@@ -63,7 +63,7 @@ export default function Assistant() {
     const formData = new FormData();
     formData.append("file", file);
     try {
-      const res = await axios.post("http://127.0.0.1:8000/assistant/context", formData);
+      const res = await axios.post("https://acuity-backend-vojw.onrender.com//assistant/context", formData);
       setCsvContext(res.data.context);
       setCsvName(file.name);
     } catch {
@@ -82,7 +82,7 @@ export default function Assistant() {
     setLoading(true);
 
     try {
-      const res = await axios.post("http://127.0.0.1:8000/assistant/chat", {
+      const res = await axios.post("https://acuity-backend-vojw.onrender.com//assistant/chat", {
         messages: newMessages,
         csv_context: csvContext || null,
       });

@@ -85,7 +85,7 @@ export default function FraudDetection() {
       setLoading(true);
       setError(null);
       setResult(null);
-      const res = await axios.post("http://127.0.0.1:8000/fraud/detect", formData);
+      const res = await axios.post("https://acuity-backend-vojw.onrender.com//fraud/detect", formData);
       if (res.data.error) setError(res.data.error);
       else setResult(res.data);
     } catch {
