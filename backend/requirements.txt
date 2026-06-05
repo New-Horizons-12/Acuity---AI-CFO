@@ -1,0 +1,10 @@
+fastapi
+uvicorn
+pandas
+numpy
+groq
+python-dotenv
+python-multipart
+scikit-learn
+tensorflow
+ 
