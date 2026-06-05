@@ -58,7 +58,7 @@ export default function GST() {
     setAnswer("");
     try {
       const ctx = result ? JSON.stringify(result) : null;
-      const res = await axios.post("https://acuity-backend-vojw.onrender.com//gst/query", { query, context: ctx });
+      const res = await axios.post("https://acuity-backend-vojw.onrender.com/gst/query", { query, context: ctx });
       setAnswer(res.data.answer || "No answer received.");
     } catch {
       setAnswer("Could not connect to backend. Make sure FastAPI is running.");

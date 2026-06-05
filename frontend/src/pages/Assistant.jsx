@@ -63,7 +63,7 @@ export default function Assistant() {
     const formData = new FormData();
     formData.append("file", file);
     try {
-      const res = await axios.post("https://acuity-backend-vojw.onrender.com//assistant/context", formData);
+      const res = await axios.post("https://acuity-backend-vojw.onrender.com/assistant/context", formData);
       setCsvContext(res.data.context);
       setCsvName(file.name);
     } catch {

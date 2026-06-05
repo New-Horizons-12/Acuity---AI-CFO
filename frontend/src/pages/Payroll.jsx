@@ -93,7 +93,7 @@ export default function Payroll() {
         .map(([dept, d]) => dept + ": " + d.count + " employee(s), total Rs." + Math.round(d.total).toLocaleString())
         .join("; ");
 
-      const res = await axios.post("https://acuity-backend-vojw.onrender.com//payroll/insight", {
+      const res = await axios.post("https://acuity-backend-vojw.onrender.com/payroll/insight", {
         employee_count: emps.length,
         total_gross:    totalGross,
         total_tds:      totalTDS,

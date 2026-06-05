@@ -52,7 +52,7 @@ export default function Invoices() {
         csv_context: null
       };
 
-      const response = await axios.post("https://acuity-backend-vojw.onrender.com//assistant/chat", payload);
+      const response = await axios.post("https://acuity-backend-vojw.onrender.com/assistant/chat", payload);
       
       if (response.data.error) {
         setError(response.data.error);

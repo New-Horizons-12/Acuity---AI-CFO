@@ -40,7 +40,7 @@ export default function Forecasting() {
       setError(null);
       setResult(null);
 
-      const res = await axios.post("https://acuity-backend-vojw.onrender.com//forecast", formData);
+      const res = await axios.post("https://acuity-backend-vojw.onrender.com/forecast", formData);
       
       if (res.data && res.data.error) {
         setError(res.data.error);
