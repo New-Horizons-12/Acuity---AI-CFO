@@ -432,8 +432,7 @@ Each item must have "row" (the row_index number) and "explanation"."""
 
 # =========================
 # FORECASTING ROUTE
-# ML: Linear Regression + Moving Average
-# DL: LSTM (Isolated securely to prevent system thread termination if DLL crashes)
+# ML: Linear Regression + Moving Average (Tensorflow Removed)
 # =========================
 @app.post("/forecast")
 async def forecast(file: UploadFile = File(...), periods: int = Form(6)):
@@ -491,59 +490,12 @@ async def forecast(file: UploadFile = File(...), periods: int = Form(6)):
         X = np.array(range(n)).reshape(-1, 1)
         y = np.array(values)
 
-        model_used = ""
-        forecast_values = []
-
-        # Try LSTM if enough data
-        if n >= 12:
-            # PROTECTED INNER IMPORTS: Isolates system architecture runtime faults
-            try:
-                import tensorflow as tf
-                from tensorflow.keras.models import Sequential
-                from tensorflow.keras.layers import LSTM, Dense
-                from sklearn.preprocessing import MinMaxScaler
-
-                scaler = MinMaxScaler()
-                y_scaled = scaler.fit_transform(y.reshape(-1, 1))
-
-                look_back = 3
-                X_lstm, y_lstm = [], []
-                for i in range(look_back, len(y_scaled)):
-                    X_lstm.append(y_scaled[i - look_back:i, 0])
-                    y_lstm.append(y_scaled[i, 0])
-
-                X_lstm = np.array(X_lstm).reshape(-1, look_back, 1)
-                y_lstm = np.array(y_lstm)
-
-                model = Sequential([
-                    LSTM(32, input_shape=(look_back, 1)),
-                    Dense(1)
-                ])
-                model.compile(optimizer="adam", loss="mse")
-                model.fit(X_lstm, y_lstm, epochs=60, verbose=0, batch_size=4)
-
-                last_seq = y_scaled[-look_back:].reshape(1, look_back, 1)
-                preds_scaled = []
-                for _ in range(periods):
-                    pred = model.predict(last_seq, verbose=0)[0][0]
-                    preds_scaled.append(pred)
-                    last_seq = np.append(last_seq[:, 1:, :], [[[pred]]], axis=1)
-
-                forecast_values = scaler.inverse_transform(
-                    np.array(preds_scaled).reshape(-1, 1)
-                ).flatten().tolist()
-                model_used = "LSTM Neural Network"
-
-            except Exception:
-                model_used = ""
-
-        # Fallback to Linear Regression if hardware lacks AVX instructions or lacks appropriate Visual C++ dependencies
-        if not model_used:
-            lr = LinearRegression()
-            lr.fit(X, y)
-            future_X = np.array(range(n, n + periods)).reshape(-1, 1)
-            forecast_values = lr.predict(future_X).tolist()
-            model_used = "Linear Regression"
+        # Reliable Fallback directly to Linear Regression
+        lr = LinearRegression()
+        lr.fit(X, y)
+        future_X = np.array(range(n, n + periods)).reshape(-1, 1)
+        forecast_values = lr.predict(future_X).tolist()
+        model_used = "Linear Regression"
 
         # Moving average smoothing
         window = min(3, len(forecast_values))
