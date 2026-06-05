@@ -82,7 +82,7 @@ export default function Assistant() {
     setLoading(true);
 
     try {
-      const res = await axios.post("https://acuity-backend-vojw.onrender.com//assistant/chat", {
+      const res = await axios.post("https://acuity-backend-vojw.onrender.com/assistant/chat", {
         messages: newMessages,
         csv_context: csvContext || null,
       });
