@@ -1,6 +1,6 @@
-import React, { useState, useRef, useEffect } from "react";
+import { useState, useRef } from "react";
 import axios from "axios";
-import { TrendingUp, Upload, Loader2, Brain, Activity, AlertCircle, Sparkles } from "lucide-react";
+import { TrendingUp, Loader2, Brain, Activity } from "lucide-react";
 
 function StatCard({ label, value, sub, color }) {
   const colors = {
@@ -49,7 +49,7 @@ export default function Forecasting() {
       } else {
         setError("Received an empty response blueprint matrix from host.");
       }
-    } catch (err) {
+    } catch {
       setError("Could not match runtime dependencies. Ensure FastAPI backend is active.");
     } finally {
       setLoading(false);
@@ -135,7 +135,7 @@ export default function Forecasting() {
               <rect
                 key={`hit-${i}`} x={hitX} y={paddingTop} width={hitWidth} height={chartHeight} fill="transparent" className="cursor-crosshair"
                 onMouseEnter={() => setHoveredIndex(i)}
-                onMouseMove={(e) => setTooltipPos({ x: getX(i), y: getY(d.actual ?? d.forecast ?? 0) })}
+                onMouseMove={() => setTooltipPos({ x: getX(i), y: getY(d.actual ?? d.forecast ?? 0) })}
                 onMouseLeave={() => setHoveredIndex(null)}
               />
             );

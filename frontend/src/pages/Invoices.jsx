@@ -59,7 +59,7 @@ export default function Invoices() {
       } else {
         setInsight(response.data.reply || response.data.answer);
       }
-    } catch (err) {
+    } catch {
       setError("Could not gather analytics streams. Verify that your FastAPI server is online.");
     } finally {
       setLoading(false);
